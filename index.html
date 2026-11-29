@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0a84ff">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="EnglischTrainer">
+  <title>EnglischTrainer – Vokabeln</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="app-header">
+    <h1>EnglischTrainer</h1>
+    <span class="module-badge" id="module-badge">Modul: Vokabeln</span>
+  </header>
+
+  <main id="app">
+    <section class="view active" id="view-vocab">
+      <form id="vocab-form" class="card form-card">
+        <h2 id="vocab-form-title">Vokabel hinzufügen</h2>
+        <label>Englisch
+          <input type="text" id="input-en" required autocomplete="off" autocapitalize="none" placeholder="house">
+        </label>
+        <label>Deutsch
+          <input type="text" id="input-de" required autocomplete="off" placeholder="das Haus">
+        </label>
+        <label>Beispielsatz (EN, optional)
+          <input type="text" id="input-sentence" autocomplete="off" autocapitalize="none" placeholder="The house is big.">
+        </label>
+        <div class="form-actions">
+          <button type="submit" class="btn primary" id="vocab-submit">Hinzufügen</button>
+          <button type="button" class="btn" id="vocab-cancel" hidden>Abbrechen</button>
+        </div>
+      </form>
+      <div class="card">
+        <input type="search" id="vocab-search" class="search" placeholder="Wortschatz durchsuchen …">
+        <ul id="vocab-list" class="vocab-list"></ul>
+        <p id="vocab-empty" class="muted" hidden>Noch keine Vokabeln vorhanden.</p>
+      </div>
+    </section>
+
+    <section class="view" id="view-quiz">
+      <div id="quiz-area"></div>
+    </section>
+
+    <section class="view" id="view-stats">
+      <div id="stats-area"></div>
+    </section>
+
+    <section class="view" id="view-settings">
+      <div class="card">
+        <h2>Quiz-Auswahl</h2>
+        <p class="muted">Welche Vokabeln sollen abgefragt werden?</p>
+        <label class="check"><input type="checkbox" id="set-filter-all"> alle</label>
+        <label class="check"><input type="checkbox" id="set-filter-neu"> neue (noch nie geübt)</label>
+        <label class="check"><input type="checkbox" id="set-filter-schwach"> schwache (Box 1–2)</label>
+        <label class="check"><input type="checkbox" id="set-filter-stark"> starke (Box 4–5)</label>
+      </div>
+      <div class="card">
+        <h2>Quiz-Modus</h2>
+        <label class="check"><input type="radio" name="mode" value="words"> nur Wörter</label>
+        <label class="check"><input type="radio" name="mode" value="sentences"> ganze Sätze</label>
+        <label>Fragen pro Runde
+          <select id="set-count">
+            <option value="5">5</option>
+            <option value="10" selected>10</option>
+            <option value="20">20</option>
+            <option value="30">30</option>
+          </select>
+        </label>
+      </div>
+      <div class="card">
+        <h2>Sprachausgabe (TTS)</h2>
+        <label>Stimme
+          <select id="set-voice">
+            <option value="auto" selected>automatisch</option>
+            <option value="en-US">Englisch (US)</option>
+            <option value="en-GB">Englisch (UK)</option>
+          </select>
+        </label>
+        <label>Sprechgeschwindigkeit: <span id="rate-label"></span>
+          <input type="range" id="set-rate" min="0.6" max="1.2" step="0.05">
+        </label>
+      </div>
+      <div class="card">
+        <h2>Darstellung</h2>
+        <label>Farbschema
+          <select id="set-theme">
+            <option value="auto" selected>automatisch</option>
+            <option value="light">hell</option>
+            <option value="dark">dunkel</option>
+          </select>
+        </label>
+      </div>
+      <div class="card">
+        <h2>Wortschatz sichern</h2>
+        <div class="form-actions">
+          <button class="btn" id="btn-export" type="button">Export (JSON)</button>
+          <button class="btn" id="btn-import" type="button">Import (JSON/CSV)</button>
+          <input type="file" id="import-file" accept=".json,.csv,.txt" hidden>
+        </div>
+        <p class="muted">CSV-Format: <code>englisch;deutsch;beispielsatz</code> pro Zeile.</p>
+      </div>
+      <div class="card danger">
+        <h2>Zurücksetzen</h2>
+        <button class="btn danger-btn" id="btn-reset" type="button">Wortschatz &amp; Statistik löschen</button>
+      </div>
+    </section>
+  </main>
+
+  <nav class="tabbar">
+    <button class="tab active" data-nav="vocab" type="button">📖<span>Vokabeln</span></button>
+    <button class="tab" data-nav="quiz" type="button">🎯<span>Quiz</span></button>
+    <button class="tab" data-nav="stats" type="button">📊<span>Statistik</span></button>
+    <button class="tab" data-nav="settings" type="button">⚙️<span>Settings</span></button>
+  </nav>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,9 @@
+services:
+  englisch-trainer:
+    build: .
+    container_name: englisch-trainer
+    ports:
+      # iPhone im selben WLAN erreichbar ueber http://<IP-des-Rechners>:8080
+      - "8080:80"
+      # Nur lokal auf dem Rechner begrenzen: stattdessen "127.0.0.1:8080:80"
+    restart: unless-stopped
