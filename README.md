@@ -15,7 +15,7 @@ Vokabel-Lernapp fürs iPhone (PWA) mit Sprachausgabe — aktuell mit dem Modul *
   7. Lückensatz → fehlendes englisches Wort einsetzen
   8. Aussprache selbst prüfen (anhören + ehrlich selbst bewerten)
 - **Ranking** nach Leitner-System: Box 1–5 (richtig → Box +1, falsch → Box 1), Zähler für richtig/falsch, „gemeistert" ab Box 5
-- **Settings**: Quiz-Auswahl (alle / neue / schwache Box 1–2 / starke Box 4–5), Modus (nur Wörter oder ganze Sätze), Fragen pro Runde, TTS-Stimme (US/UK) und Sprechgeschwindigkeit, Hell/Dunkel
+- **Settings**: Quiz-Auswahl (alle / neue / schwache Box 1–2 / starke Box 4–5), **jede der 8 Quiz-Variationen einzeln an-/abhakbar** (die Schreib-Typen sind standardmäßig aus — auf dem Handy nur Anklicken), Modus (nur Wörter oder ganze Sätze), Fragen pro Runde, TTS-Stimme (US/UK) und Sprechgeschwindigkeit, Hell/Dunkel
 - **Statistik**: Vokabeln gesamt, gemeisterte, heute geübt, Trefferquote, Box-Verteilung, letzte Sessions
 - **Import/Export** des Wortschatzes (JSON oder CSV), alles lokal im Browser (localStorage) — kein Konto, kein Server nötig
 - **Offline & iPhone**: PWA mit Service Worker, „Zum Home-Bildschirm hinzufügen", Sprachausgabe über die Web Speech API

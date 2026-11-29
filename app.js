@@ -90,6 +90,7 @@ function todayISO() {
 function defaultSettings() {
   return {
     filter: { all: false, neu: true, schwach: true, stark: false },
+    types: { 1: false, 2: true, 3: false, 4: true, 5: true, 6: false, 7: false, 8: true },
     mode: 'words',
     count: 10,
     voice: 'auto',
@@ -109,12 +110,21 @@ function seedState() {
   };
 }
 
+function normalizeState(s) {
+  const d = defaultSettings();
+  s.settings = Object.assign({}, d, s.settings || {});
+  s.settings.filter = Object.assign({}, d.filter, s.settings.filter || {});
+  s.settings.types = Object.assign({}, d.types, s.settings.types || {});
+  if (!Array.isArray(s.sessions)) s.sessions = [];
+  return s;
+}
+
 function loadState() {
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
     if (!raw) return null;
     const s = JSON.parse(raw);
-    if (s && Array.isArray(s.vocab) && s.settings) return s;
+    if (s && Array.isArray(s.vocab) && s.settings) return normalizeState(s);
     return null;
   } catch (err) {
     return null;
@@ -281,7 +291,9 @@ function poolForFilter() {
 }
 
 function allowedTypes() {
-  return state.settings.mode === 'sentences' ? [2, 4, 5, 7, 8] : [1, 2, 3, 4, 5, 6, 8];
+  const t = state.settings.types || {};
+  const enabled = [1, 2, 3, 4, 5, 6, 7, 8].filter((i) => t[i]);
+  return enabled.length ? enabled : [2, 4, 5, 8];
 }
 
 function buildQuestions() {
@@ -323,7 +335,7 @@ function renderQuizHome() {
   $('#quiz-area').innerHTML = `
     <div class="card quiz-home">
       <h2>Quiz starten</h2>
-      <p class="muted">${pool.length} Vokabeln in der aktuellen Auswahl · ${state.settings.count} Fragen pro Runde · Modus: ${modeLabel}</p>
+      <p class="muted">${pool.length} Vokabeln in der Auswahl · ${state.settings.count} Fragen · ${allowedTypes().length}/8 Variationen aktiv · Modus: ${modeLabel}</p>
       ${pool.length
         ? '<button class="btn primary big" id="quiz-start" type="button">▶ Quiz starten</button>'
         : '<p class="muted">Keine Vokabeln in dieser Auswahl. Füge Vokabeln hinzu oder passe die Auswahl in den Settings an.</p>'}
@@ -610,6 +622,7 @@ function bindSettings() {
   $('#set-rate').value = String(s.rate);
   $('#rate-label').textContent = Number(s.rate).toFixed(2) + '×';
   $('#set-theme').value = s.theme;
+  Array.from(document.querySelectorAll('.set-type')).forEach((cb) => { cb.checked = !!s.types[cb.dataset.type]; });
 
   const readFilters = () => {
     s.filter.all = $('#set-filter-all').checked;
@@ -639,6 +652,10 @@ function bindSettings() {
     save();
     applyTheme();
   });
+  Array.from(document.querySelectorAll('.set-type')).forEach((cb) => cb.addEventListener('change', () => {
+    s.types[cb.dataset.type] = cb.checked;
+    save();
+  }));
 
   $('#btn-export').addEventListener('click', exportJSON);
   $('#btn-import').addEventListener('click', () => $('#import-file').click());
