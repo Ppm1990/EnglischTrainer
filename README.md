@@ -25,16 +25,16 @@ Vokabel-Lernapp fürs iPhone (PWA) mit Sprachausgabe — aktuell mit dem Modul *
 Beliebigen statischen Datei-Server im Projektverzeichnis starten, z. B.:
 
 ```bash
-python3 -m http.server 8080
+python3 -m http.server 8022
 ```
 
-Dann im Browser `http://localhost:8080` öffnen.
+Dann im Browser `http://localhost:8022` öffnen.
 
 ## Docker (Installationsdateien im Repo)
 
 ```bash
 docker build -t englisch-trainer .
-docker run -p 8080:80 englisch-trainer
+docker run -p 8022:80 englisch-trainer
 ```
 
 oder mit Compose:
@@ -43,13 +43,13 @@ oder mit Compose:
 docker compose up --build
 ```
 
-Die App liegt dann unter `http://localhost:8080`.
-Nur lokal erreichbar (kein LAN-Zugriff) erreicht man über die Port-Angabe `127.0.0.1:8080:80` in der `docker-compose.yml`.
+Die App liegt dann unter `http://localhost:8022`.
+Nur lokal erreichbar (kein LAN-Zugriff) erreicht man über die Port-Angabe `127.0.0.1:8022:80` in der `docker-compose.yml`.
 
 ## Nutzung auf dem iPhone
 
 1. Docker-Container läuft auf deinem Rechner (Mac/PC), iPhone im **gleichen WLAN**
-2. Auf dem iPhone Safari öffnen: `http://<IP-deines-Rechners>:8080` (IP z. B. via `ipconfig` / `ip addr` herausfinden)
+2. Auf dem iPhone Safari öffnen: `http://<IP-deines-Rechners>:8022` (IP z. B. via `ipconfig` / `ip addr` herausfinden)
 3. Teilen-Menü → **„Zum Home-Bildschirm hinzufügen"** — die App verhält sich danach wie eine native App (Vollbild, offline nutzbar, eigenes Icon)
 
 ## Import-Formate
